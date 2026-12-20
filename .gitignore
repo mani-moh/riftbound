@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+qa-screenshots/
+playwright-report/
+test-results/
+.hermes/
+playtest/
+.wrangler/
+*.local
+*.log

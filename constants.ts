@@ -12,7 +12,7 @@ export const THEME = {
   text: '#e2e8f0',
   muted: '#94a3b8',
   fontFamily: "'Chakra Petch', 'Inter', system-ui, sans-serif",
-  displayFont: "'Orbitron', 'Chakra Petch', system-ui, sans-serif",
+  displayFont: "'Orbitron Variable', 'Chakra Petch', system-ui, sans-serif",
 };
 
 /** Game configuration schema. */

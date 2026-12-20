@@ -1658,7 +1658,7 @@ function Scene(props: GameProps) {
   const inContraptionRef = useRef(false);
   const contraptionAssemblyRef = useRef<ContraptionAssembly | null>(null);
   const contraptionStateRef = useRef<ContraptionState | null>(null);
-  const contraptionRigRef = useRef<THREE.Group | null>(null);
+  const contraptionRigRef = useRef<THREE.Group>(null);
   const contraptionJetAudioCdRef = useRef(0);
   const contraptionRamCdRef = useRef<Map<string, number>>(new Map());
   const contraptionTurretCdRef = useRef(0);
@@ -8250,14 +8250,11 @@ export const Game = React.memo(function Game(props: GameProps) {
     };
   }, [props.isPaused, props.gameState.status, props.playerPointerLockRef, props.touchRef]);
 
-  const createGlRenderer = useCallback((defaultProps: Record<string, unknown>) => {
+  const createGlRenderer = useCallback((canvas: HTMLCanvasElement) => {
     try {
-      const context =
-        !defaultProps.context && defaultProps.canvas instanceof HTMLCanvasElement
-          ? (defaultProps.canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: false }) ?? undefined)
-          : undefined;
+      const context = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: false }) ?? undefined;
       const renderer = new THREE.WebGLRenderer({
-        ...defaultProps, ...(context ? { context } : {}),
+        canvas, ...(context ? { context } : {}),
         alpha: false, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: false,
       });
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -8266,7 +8263,7 @@ export const Game = React.memo(function Game(props: GameProps) {
     } catch (err) {
       console.error(err);
       setWebGlAvailable(false);
-      return new Promise<never>(() => {});
+      throw err;
     }
   }, []);
 

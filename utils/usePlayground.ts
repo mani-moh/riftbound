@@ -233,8 +233,12 @@ export function usePlayground(options?: {enabled?: boolean}) {
           // @ts-ignore - Dynamic import
           const module = await import('./playground-fake');
           (window as any).PlaygroundSDK = module.FakePlaygroundSDK;
-        } else {
+        } else if ((window as any).PlaygroundSDK || import.meta.env.VITE_PLAYGROUND_SDK === 'true') {
           await loadScript();
+        } else {
+          // Standalone builds use v2 local saves and must not contact Playground.
+          bufferedSdk.markUnavailable();
+          return;
         }
 
         if ((window as any).PlaygroundSDK) {

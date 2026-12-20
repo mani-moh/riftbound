@@ -1754,9 +1754,9 @@ export const EnemyVisual = React.memo(function EnemyVisual({
 export const PilotedSkiffRig = React.memo(function PilotedSkiffRig({
   groupRef, plumeLRef, plumeRRef, theme = 'Neon',
 }: {
-  groupRef: React.RefObject<THREE.Group | null>;
-  plumeLRef: React.RefObject<THREE.Mesh | null>;
-  plumeRRef: React.RefObject<THREE.Mesh | null>;
+  groupRef: React.RefObject<THREE.Group>;
+  plumeLRef: React.RefObject<THREE.Mesh>;
+  plumeRRef: React.RefObject<THREE.Mesh>;
   theme?: BuildTheme;
 }) {
   return (

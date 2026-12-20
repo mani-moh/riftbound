@@ -1,22 +1,14 @@
 import type { ContractDef, FactionId, MaterialId } from '../types';
 import type { MusicTrack } from '../utils/helper';
 
+import transit from '../audio/transit.mp3';
+import aftershock from '../audio/aftershock.mp3';
+import highOrbit from '../audio/high-orbit.mp3';
+
 export const AVAILABLE_MUSIC_TRACKS: readonly MusicTrack[] = [
-  {
-    name: 'grid_runner',
-    url: 'https://storage.googleapis.com/assets-gen-playground/musiclibrary/grid_runner.mp3',
-    description: 'High-energy sci-fi extraction anthem.',
-  },
-  {
-    name: 'titan_clash',
-    url: 'https://storage.googleapis.com/assets-gen-playground/musiclibrary/titan_clash.mp3',
-    description: 'Intense orchestral boss battle music.',
-  },
-  {
-    name: 'stellar_drift',
-    url: 'https://storage.googleapis.com/assets-gen-playground/musiclibrary/stellar_drift.mp3',
-    description: 'Calm floating Home Citadel ambience.',
-  },
+  { name: 'transit', url: transit, description: 'Frontier pulse.' },
+  { name: 'aftershock', url: aftershock, description: 'High-threat sector sequence.' },
+  { name: 'high_orbit', url: highOrbit, description: 'Home Citadel ambience.' },
 ];
 
 export const FACTIONS: FactionId[] = [

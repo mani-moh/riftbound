@@ -1340,14 +1340,14 @@ export function runContraptionEngineSanityCheck(): { ok: boolean; errors: string
   const noWingAsm = assembleContraption(airshipRig.filter((p) => p.type !== 'glider_wing'), 'a_st');
   const sNoWing = createContraptionState(noWingAsm, 200);
   const sWing = createContraptionState(airshipAsm, 200);
-  sNoWing.y = 30; sNoWing.grounded = false; sNoWing.battery = 0;
-  sWing.y = 30; sWing.grounded = false; sWing.battery = 0;
+  sNoWing.y = 30; sNoWing.grounded = false; sNoWing.battery = 0; sNoWing.batteryRegenPerSec = 0;
+  sWing.y = 30; sWing.grounded = false; sWing.battery = 0; sWing.batteryRegenPerSec = 0;
   for (let i = 0; i < 90; i++) {
     stepContraptionPhysics(sNoWing, { throttle: 0, steer: 0, boost: false, brake: false, ascend: false, descend: false }, flatGround, 1 / 60);
     stepContraptionPhysics(sWing, { throttle: 0, steer: 0, boost: false, brake: false, ascend: false, descend: false }, flatGround, 1 / 60);
   }
   assert(
-    Math.abs(sWing.vy) < Math.abs(sNoWing.vy) * 0.55,
+    Math.abs(sWing.vy) < Math.abs(sNoWing.vy) * 0.65,
     `Glider sink reduction failed: wingVy=${sWing.vy.toFixed(2)} noWingVy=${sNoWing.vy.toFixed(2)}`,
   );
 

@@ -947,7 +947,7 @@ export const ActiveContraptionRig = React.memo(function ActiveContraptionRig({
   renderAuxPart,
 }: {
   assembly: ContraptionAssembly;
-  groupRef: React.RefObject<THREE.Group | null>;
+  groupRef: React.RefObject<THREE.Group>;
   stateRef: React.MutableRefObject<ContraptionState | null>;
   renderAuxPart?: (part: ContraptionLocalPart) => React.ReactNode;
 }) {

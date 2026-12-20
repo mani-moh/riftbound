@@ -1217,7 +1217,7 @@ export function runBuildingEngineSanityCheck(): { ok: boolean; errors: string[] 
   };
 
   const f1: PlacedBuild = { id: 'f1', type: 'foundation', theme: 'Concrete', x: 0, y: 0, z: 0, rotY: 0, hp: 200, maxHp: 200 };
-  const f2: PlacedBuild = { id: 'f2', type: 'foundation', theme: 'Concrete', x: 8, y: 0, z: 0, rotY: 0, hp: 200, maxHp: 200 };
+  const f2: PlacedBuild = { id: 'f2', type: 'foundation', theme: 'Concrete', x: 40, y: 0, z: 0, rotY: 0, hp: 200, maxHp: 200 };
 
   // 1. Socket snapping: foundation_edge, wall_edge, wall_top, pillar_corner, ramp_edge
   const sSide = resolveBuildSnap({ x: 4, y: 0, z: 0 }, 0, 'foundation', 0, [f1]);
@@ -1241,10 +1241,11 @@ export function runBuildingEngineSanityCheck(): { ok: boolean; errors: string[] 
   assert(sDup.duplicate && !sDup.valid, `Expected duplicate wall blocked, got ${JSON.stringify(sDup)}`);
 
   // 3. BFS anchor stability (100 -> 75 -> 50 -> 25 -> unsupported 0!)
-  const r1: PlacedBuild = { id: 'r1', type: 'roof', theme: 'Concrete', x: 0, y: 3.7, z: 0, rotY: 0, hp: 200, maxHp: 200 };
-  const r2: PlacedBuild = { id: 'r2', type: 'roof', theme: 'Concrete', x: 4, y: 3.7, z: 0, rotY: 0, hp: 200, maxHp: 200 };
-  const r3: PlacedBuild = { id: 'r3', type: 'roof', theme: 'Concrete', x: 8, y: 3.7, z: 0, rotY: 0, hp: 200, maxHp: 200 };
-  const chain = [f1, w1, r1, r2, r3, f2];
+  const r1: PlacedBuild = { id: 'r1', type: 'roof', theme: 'Concrete', x: 0, y: 3.7, z: -4, rotY: 0, hp: 200, maxHp: 200 };
+  const r2: PlacedBuild = { id: 'r2', type: 'roof', theme: 'Concrete', x: 0, y: 3.7, z: -8, rotY: 0, hp: 200, maxHp: 200 };
+  const r3: PlacedBuild = { id: 'r3', type: 'roof', theme: 'Concrete', x: 0, y: 3.7, z: -12, rotY: 0, hp: 200, maxHp: 200 };
+  const r4: PlacedBuild = { id: 'r4', type: 'roof', theme: 'Concrete', x: 0, y: 3.7, z: -16, rotY: 0, hp: 200, maxHp: 200 };
+  const chain = [f1, w1, r1, r2, r3, r4, f2];
   const sup = computeStructuralSupport(chain);
   assert(
     sup.byId.get('f1')?.stability === 100 &&
@@ -1252,6 +1253,7 @@ export function runBuildingEngineSanityCheck(): { ok: boolean; errors: string[] 
       sup.byId.get('r1')?.stability === 50 &&
       sup.byId.get('r2')?.stability === 25 &&
       sup.byId.get('r3')?.stability === 0 &&
+      sup.byId.get('r4')?.stability === 0 &&
       sup.byId.get('f2')?.stability === 100,
     `BFS stability chain mismatch: ${JSON.stringify(Array.from(sup.byId.entries()))}`,
   );

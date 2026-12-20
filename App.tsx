@@ -285,16 +285,6 @@ export default function App() {
   const touchRef = useRef(createTouchState());
   const showTouchControls = useTouchMode(touchRef);
 
-  useEffect(() => {
-    const id = 'riftbound-fonts';
-    if (document.getElementById(id)) return;
-    const link = document.createElement('link');
-    link.id = id;
-    link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Orbitron:wght@600;800;900&display=swap';
-    document.head.appendChild(link);
-  }, []);
-
   // Do not remove: Playground save/resume
   const { initialLevel, initialScore, persistenceEnabled, autoStartPending } =
     usePlaygroundResume({

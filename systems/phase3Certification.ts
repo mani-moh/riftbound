@@ -81,9 +81,9 @@ export function runPhase3Certification(): { ok: boolean; errors: string[] } {
   const snapWall = resolveBuildSnap({ x: 0, y: 0.5, z: -2 }, 0, 'wall', 0, [f1]);
   assert(snapWall.valid && snapWall.socketKind === 'wall_edge', 'Cert 2: Wall socket snap failed');
   const w1: PlacedBuild = { id: 'p3_w1', type: 'wall', theme: 'Timber', x: 0, y: 0.5, z: -2, rotY: 0, hp: 200, maxHp: 200 };
-  const r1: PlacedBuild = { id: 'p3_r1', type: 'roof', theme: 'Timber', x: 0, y: 3.7, z: 0, rotY: 0, hp: 200, maxHp: 200 };
-  const r2: PlacedBuild = { id: 'p3_r2', type: 'roof', theme: 'Timber', x: 4, y: 3.7, z: 0, rotY: 0, hp: 200, maxHp: 200 };
-  const r3: PlacedBuild = { id: 'p3_r3', type: 'roof', theme: 'Timber', x: 8, y: 3.7, z: 0, rotY: 0, hp: 200, maxHp: 200 };
+  const r1: PlacedBuild = { id: 'p3_r1', type: 'roof', theme: 'Timber', x: 0, y: 3.7, z: -4, rotY: 0, hp: 200, maxHp: 200 };
+  const r2: PlacedBuild = { id: 'p3_r2', type: 'roof', theme: 'Timber', x: 0, y: 3.7, z: -8, rotY: 0, hp: 200, maxHp: 200 };
+  const r3: PlacedBuild = { id: 'p3_r3', type: 'roof', theme: 'Timber', x: 0, y: 3.7, z: -12, rotY: 0, hp: 200, maxHp: 200 };
   const sup = computeStructuralSupport([f1, w1, r1, r2, r3]);
   assert(
     sup.byId.get('p3_f1')?.stability === 100 &&

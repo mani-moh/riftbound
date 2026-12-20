@@ -1,0 +1,44 @@
+{
+  "name": "riftbound-omni-extraction",
+  "private": true,
+  "version": "1.30.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test:sanity": "node scripts/test-sanity.mjs",
+    "qa": "npm run test:sanity && node scripts/visual-qa.mjs",
+    "build:portable": "tsc --noEmit && vite build --mode portable",
+    "qa:portable": "node scripts/visual-qa.mjs --portable"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^8.17.10",
+    "@react-three/postprocessing": "^2.16.3",
+    "@react-three/rapier": "^1.5.0",
+    "howler": "^2.2.4",
+    "lucide-react": "^0.460.0",
+    "postprocessing": "^6.36.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.169.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/orbitron": "^5.3.1",
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@types/howler": "^2.2.11",
+    "@types/node": "^24.19.5",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.7",
+    "@types/three": "^0.169.0",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.7.1",
+    "playwright": "^1.66.1",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.6.3",
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

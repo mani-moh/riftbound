@@ -69,6 +69,16 @@ try {
     await capture('01-menu');
     await button('HOME CITADEL').click();
     await page.getByText('HUB [K]',{exact:true}).waitFor();
+    if (!portable) {
+      // Prove the local CC0 pipeline is actually wired into the running scene, not just copied to dist.
+      await page.waitForFunction(() => {
+        const names = performance.getEntriesByType('resource').map(e=>e.name);
+        return names.some(n=>n.includes('/assets/models/industrial-storage-cart.glb'))
+          && names.some(n=>n.includes('/assets/hdri/kloppenheim_06-1k.hdr'));
+      }, null, {timeout:90000});
+      report.cc0Assets = ['industrial-storage-cart.glb','kloppenheim_06-1k.hdr'];
+      console.log('CC0 assets requested: GLB + HDRI');
+    }
     // Do not confuse the default HUD or empty diagnostics snapshot with a running scene.
     await page.keyboard.press('F9');
     await panel.getByText('citadel_hub',{exact:true}).waitFor();

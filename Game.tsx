@@ -232,6 +232,7 @@ import {
 import { ZiplineCables } from './scene/architecturalKit';
 import { ActiveContraptionRig } from './scene/contraptionKit';
 import { PowerConduitLines } from './scene/powerKit';
+import { KloppenheimEnvironment } from './scene/cc0Assets';
 import {
   BuildPieceVisual,
   type CargoItem,
@@ -2142,6 +2143,8 @@ function Scene(props: GameProps) {
   const bloodMoonEnv = activeMutators.includes('blood_moon');
   useEffect(() => {
     if (!(gl instanceof THREE.WebGLRenderer)) return;
+    // A loaded CC0 HDRI owns the environment; do not overwrite it on biome changes.
+    if (scene.userData.cc0Environment) return;
     const envTex = createProceduralEnvironmentMap(gl, biome, bloodMoonEnv);
     const prevEnv = scene.environment;
     scene.environment = envTex;
@@ -8284,6 +8287,7 @@ export const Game = React.memo(function Game(props: GameProps) {
               <Physics key={`${effBiome.id}_${props.isCitadel ? 'hub' : 'raid'}`} gravity={[0, effGravity, 0]} paused={props.isPaused || props.gameState.status !== 'PLAYING'} timeStep={1 / 60} interpolate={true}>
                 <Scene {...props} biome={effBiome} externalInputRef={inputRef} />
               </Physics>
+              <KloppenheimEnvironment />
               {props.perfTier === 'ultra' && (
                 <EffectComposer multisampling={0} resolutionScale={0.5}>
                   <Bloom luminanceThreshold={1.12} luminanceSmoothing={0.85} intensity={0.36} mipmapBlur />

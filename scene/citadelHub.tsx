@@ -12,6 +12,7 @@ import {
   makePhysicalGlassMat,
 } from './assetKit';
 import { BuildPieceVisual, SHARED_GEOM } from './worldKit';
+import { OptionalCc0Model } from './cc0Assets';
 
 /**
  * Hand-crafted floating HOME CITADEL SKY-SANCTUARY rebuilt with `scene/assetKit.ts`
@@ -209,6 +210,8 @@ export const CitadelHubWorld = React.memo(function CitadelHubWorld({
         ))}
         <mesh geometry={geos.forgeBench} position={[1.4, 0.85, -3]} material={mats.steel} />
         <mesh position={[1.4, 1.55, -3]} material={mats.glowAmber}><boxGeometry args={[1.8, 0.06, 3.4]} /></mesh>
+        {/* Optional official Poly Haven CC0 model; the sculpted bench remains the graceful fallback. */}
+        <OptionalCc0Model asset="industrial-storage-cart" height={1.8} position={[4.2, 0.2, -3]} rotationY={Math.PI / 2} />
         {/* Permanent glowing Blast Furnace (sculpted via assetKit.ts + PBR maps!) */}
         <group position={[2.1, 0.36, 4.8]} rotation={[0, Math.PI / 2, 0]}>
           <BuildPieceVisual type="blast_furnace" theme="Clockwork" size={[2.4, 3.0, 2.2]} />

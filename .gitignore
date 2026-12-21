@@ -8,5 +8,7 @@ test-results/
 .hermes/
 playtest/
 .wrangler/
+.asset-cache/
+.tools/
 *.local
 *.log

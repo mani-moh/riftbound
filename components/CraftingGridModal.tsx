@@ -232,7 +232,10 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
               </button>
             ))}
           </div>
-          <div className="flex flex-col gap-1.5 max-h-60 md:max-h-[310px] overflow-y-auto pr-1">
+          <div
+            aria-label="Recipe list"
+            tabIndex={0}
+            className="flex flex-col gap-1.5 max-h-60 md:max-h-[310px] overflow-y-auto overscroll-contain snap-y snap-proximity pr-1 border-b border-slate-700/70 pb-1 scrollbar-thin scrollbar-thumb-cyan-500/50 scrollbar-track-slate-900/60">
             {visibleRecipes.length === 0 ? (
               <div className="text-[10px] text-slate-500 text-center py-4">No matching recipes.</div>
             ) : (
@@ -243,7 +246,7 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
                 return (
                   <div
                     key={r.id}
-                    className={`p-2 rounded-xl border flex items-center gap-2 transition ${
+                    className={`min-h-[52px] shrink-0 snap-start p-2 rounded-xl border flex items-center gap-2 transition ${
                       ok
                         ? 'bg-emerald-950/25 border-emerald-500/45'
                         : 'bg-slate-900/75 border-slate-800 opacity-85'
@@ -277,6 +280,12 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
               })
             )}
           </div>
+          {visibleRecipes.length > 5 && (
+            <div className="flex items-center justify-between px-1 text-[8px] font-bold uppercase tracking-[0.14em] text-slate-500">
+              <span>Recipe book</span>
+              <span className="text-cyan-400/80">Scroll for more · {visibleRecipes.length}</span>
+            </div>
+          )}
         </div>
 
         {/* RIGHT: Interactive Crafting Grid + Output Preview + Material Palette */}

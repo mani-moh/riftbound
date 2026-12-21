@@ -10,7 +10,9 @@
     "test:sanity": "node scripts/test-sanity.mjs",
     "qa": "npm run test:sanity && node scripts/visual-qa.mjs",
     "build:portable": "tsc --noEmit && vite build --mode portable",
-    "qa:portable": "node scripts/visual-qa.mjs --portable"
+    "qa:portable": "node scripts/visual-qa.mjs --portable",
+    "assets:cc0": "node scripts/fetch-cc0-assets.mjs",
+    "assets:decoders": "node scripts/copy-three-decoders.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^8.17.10",
@@ -27,6 +29,7 @@
   "devDependencies": {
     "@fontsource-variable/orbitron": "^5.3.1",
     "@fontsource/chakra-petch": "^5.3.1",
+    "@gltf-transform/cli": "^4.5.1",
     "@types/howler": "^2.2.11",
     "@types/node": "^24.19.5",
     "@types/react": "^18.3.12",

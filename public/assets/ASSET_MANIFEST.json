@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-12-21T08:30:38.527Z",
+  "note": "Original assets are Poly Haven CC0. Derived GLBs were optimized locally. See each sourceUrl/licenseUrl; hashes are recorded for reproducibility.",
+  "hdris": [
+    {
+      "id": "kloppenheim_06",
+      "name": "Kloppenheim 06",
+      "author": "Greg Zaal",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/kloppenheim_06",
+      "resolution": "1K",
+      "file": "public/assets/hdri/kloppenheim_06-1k.hdr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloppenheim_06_1k.hdr",
+      "sizeBytes": 1485234,
+      "md5": "d07c687c24e34e66910d8659c137ec9a"
+    }
+  ],
+  "models": [
+    {
+      "id": "industrial_storage_cart",
+      "name": "Industrial Storage Cart",
+      "author": [
+        "Jule Bielitz"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/industrial_storage_cart",
+      "apiUrl": "https://api.polyhaven.com/files/industrial_storage_cart",
+      "sourceResolution": "1K",
+      "sourcePolycount": 18902,
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/industrial_storage_cart/industrial_storage_cart_1k.gltf",
+          "sizeBytes": 2878,
+          "md5": "00a94d9dff97c2c18c7c37764f812d6c"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_storage_cart/industrial_storage_cart_nor_gl_1k.jpg",
+          "sizeBytes": 567119,
+          "md5": "818d963a7e4ca6a0d7b0309f80ffa745"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_storage_cart/industrial_storage_cart_diff_1k.jpg",
+          "sizeBytes": 553691,
+          "md5": "ed9ac3076458572e50418a76b8742e9f"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_storage_cart/industrial_storage_cart_arm_1k.jpg",
+          "sizeBytes": 849352,
+          "md5": "89546cd4242734559608d0ce8584bd46"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/industrial_storage_cart/industrial_storage_cart.bin",
+          "sizeBytes": 664580,
+          "md5": "22c80526ee820188a193b4ea0b91fc2f"
+        }
+      ],
+      "output": "public/assets/models/industrial-storage-cart.glb",
+      "outputBytes": 283244,
+      "outputSha256": "782a77c4523948f4a9cd79833245dc68f4ac7b321ef8e7724b640682d08c7bc0",
+      "optimized": {
+        "geometry": "Draco",
+        "textures": "WebP, max 1024px",
+        "hierarchyPreserved": true
+      }
+    }
+  ]
+}

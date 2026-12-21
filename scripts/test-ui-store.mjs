@@ -25,6 +25,11 @@ try {
   assert.equal(initial.codexOpen, false);
   assert.equal(initial.blueprintModalOpen, false);
   assert.equal(initial.garageOpen, false);
+  assert.equal(initial.buildMode, false);
+  assert.equal(initial.buildSubTool, 'place');
+  assert.equal(initial.selectedBuildPiece, 'wall');
+  assert.equal(initial.selectedBuildTheme, 'Concrete');
+  assert.equal(initial.hotbarIndex, 0);
 
   initial.setMapOpen((current) => !current);
   initial.setMapOpen((current) => !current);
@@ -51,6 +56,11 @@ try {
   initial.setCodexOpen(true);
   initial.setBlueprintModalOpen(true);
   initial.setGarageOpen(true);
+  initial.setBuildMode(true);
+  initial.setBuildSubTool('upgrade');
+  initial.setSelectedBuildPiece('turret');
+  initial.setSelectedBuildTheme('Obsidian');
+  initial.setHotbarIndex(3);
 
   const opened = store.getState();
   assert.equal(opened.hubTab, 'crafting');
@@ -71,6 +81,11 @@ try {
   assert.equal(opened.codexOpen, true);
   assert.equal(opened.blueprintModalOpen, true);
   assert.equal(opened.garageOpen, true);
+  assert.equal(opened.buildMode, true);
+  assert.equal(opened.buildSubTool, 'upgrade');
+  assert.equal(opened.selectedBuildPiece, 'turret');
+  assert.equal(opened.selectedBuildTheme, 'Obsidian');
+  assert.equal(opened.hotbarIndex, 3);
 
   opened.closeAllOverlays();
   const closed = store.getState();
@@ -89,6 +104,19 @@ try {
   assert.equal(closed.codexOpen, false);
   assert.equal(closed.blueprintModalOpen, false);
   assert.equal(closed.garageOpen, false);
+  assert.equal(closed.buildMode, true);
+  assert.equal(closed.buildSubTool, 'upgrade');
+  assert.equal(closed.selectedBuildPiece, 'turret');
+  assert.equal(closed.selectedBuildTheme, 'Obsidian');
+  assert.equal(closed.hotbarIndex, 3);
+
+  opened.setBuildMode((current) => !current);
+  assert.equal(store.getState().buildMode, false);
+  assert.equal(store.getState().buildSubTool, 'place');
+  opened.setBuildSubTool('capture');
+  opened.setBuildMode((current) => !current);
+  assert.equal(store.getState().buildMode, true);
+  assert.equal(store.getState().buildSubTool, 'capture');
 
   opened.setGarageOpen(false);
   assert.equal(store.getState().garageOpen, false);

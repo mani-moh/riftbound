@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { InventorySortMode } from '../systems/inventoryEngine';
 import type { ItemCategory } from '../types/omni';
+import type { BuildPieceType, BuildSubTool, BuildTheme } from '../types';
 
 export type HubTab = 'sectors' | 'crafting' | 'arsenal' | 'abilities' | 'contracts' | 'skills';
 export type InventoryFilter = ItemCategory | 'all';
@@ -28,6 +29,11 @@ export interface UiStore {
   codexOpen: boolean;
   blueprintModalOpen: boolean;
   garageOpen: boolean;
+  buildMode: boolean;
+  buildSubTool: BuildSubTool;
+  selectedBuildPiece: BuildPieceType;
+  selectedBuildTheme: BuildTheme;
+  hotbarIndex: number;
   setIsGameMenuOpen: (open: StateUpdate<boolean>) => void;
   setIsHowToPlayOpen: (open: StateUpdate<boolean>) => void;
   setHubOpen: (open: StateUpdate<boolean>) => void;
@@ -47,6 +53,11 @@ export interface UiStore {
   setBlueprintModalOpen: (open: StateUpdate<boolean>) => void;
   setGarageOpen: (open: StateUpdate<boolean>) => void;
   closeAllOverlays: () => void;
+  setBuildMode: (mode: StateUpdate<boolean>) => void;
+  setBuildSubTool: (tool: BuildSubTool) => void;
+  setSelectedBuildPiece: (piece: BuildPieceType) => void;
+  setSelectedBuildTheme: (theme: BuildTheme) => void;
+  setHotbarIndex: (index: number) => void;
 }
 
 export const createUiStore = () => create<UiStore>()((set) => ({
@@ -68,6 +79,11 @@ export const createUiStore = () => create<UiStore>()((set) => ({
   codexOpen: false,
   blueprintModalOpen: false,
   garageOpen: false,
+  buildMode: false,
+  buildSubTool: 'place',
+  selectedBuildPiece: 'wall',
+  selectedBuildTheme: 'Concrete',
+  hotbarIndex: 0,
   setIsGameMenuOpen: (next) => set((state) => ({ isGameMenuOpen: resolveState(next, state.isGameMenuOpen) })),
   setIsHowToPlayOpen: (next) => set((state) => ({ isHowToPlayOpen: resolveState(next, state.isHowToPlayOpen) })),
   setHubOpen: (next) => set((state) => ({ hubOpen: resolveState(next, state.hubOpen) })),
@@ -103,6 +119,17 @@ export const createUiStore = () => create<UiStore>()((set) => ({
     blueprintModalOpen: false,
     garageOpen: false,
   }),
+  setBuildMode: (next) => set((state) => {
+    const buildMode = resolveState(next, state.buildMode);
+    return {
+      buildMode,
+      ...(state.buildMode && !buildMode ? { buildSubTool: 'place' as const } : {}),
+    };
+  }),
+  setBuildSubTool: (buildSubTool) => set({ buildSubTool }),
+  setSelectedBuildPiece: (selectedBuildPiece) => set({ selectedBuildPiece }),
+  setSelectedBuildTheme: (selectedBuildTheme) => set({ selectedBuildTheme }),
+  setHotbarIndex: (hotbarIndex) => set({ hotbarIndex }),
 }));
 
 export const useUiStore = createUiStore();

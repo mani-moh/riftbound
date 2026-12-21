@@ -345,6 +345,16 @@ export default function App() {
     garageOpen,
     setGarageOpen,
     closeAllOverlays,
+    buildMode,
+    setBuildMode,
+    buildSubTool,
+    setBuildSubTool,
+    selectedBuildPiece,
+    setSelectedBuildPiece,
+    selectedBuildTheme,
+    setSelectedBuildTheme,
+    hotbarIndex,
+    setHotbarIndex,
   } = useUiStore();
   const [hackingVaultId, setHackingVaultId] = useState<string | null>(null);
   const [hackSeq, setHackSeq] = useState<number[]>([1, 3, 2, 0]);
@@ -365,11 +375,6 @@ export default function App() {
   const [difficulty, setDifficulty] = useState<DifficultyTier>('Standard');
   const [activeMutators, setActiveMutators] = useState<MutatorId[]>([]);
   const [activeContract, setActiveContract] = useState<ContractDef | null>(CONTRACTS[0]);
-  const [buildMode, setBuildMode] = useState(false);
-  const [buildSubTool, setBuildSubTool] = useState<BuildSubTool>('place');
-  const [selectedBuildPiece, setSelectedBuildPiece] = useState<BuildPieceType>('wall');
-  const [selectedBuildTheme, setSelectedBuildTheme] = useState<BuildTheme>('Concrete');
-  const [hotbarIndex, setHotbarIndex] = useState(0);
   const [sfxMuted, setSfxMuted] = useState(false);
   const [musicMuted, setMusicMuted] = useState(false);
   const [assistOn, setAssistOn] = useState(false);
@@ -589,10 +594,7 @@ export default function App() {
           sharedInputRef.current.pointer.down = false;
           sharedInputRef.current.pointer.pendingFire = false;
           sharedInputRef.current.pointer.rightDown = false;
-          setBuildMode((v) => {
-            if (v) setBuildSubTool('place');
-            return !v;
-          });
+          setBuildMode((v) => !v);
           gameAudio.playCrispClick();
         }
       }
@@ -1417,10 +1419,7 @@ export default function App() {
     sharedInputRef.current.pointer.down = false;
     sharedInputRef.current.pointer.pendingFire = false;
     sharedInputRef.current.pointer.rightDown = false;
-    setBuildMode((v) => {
-      if (v) setBuildSubTool('place');
-      return !v;
-    });
+    setBuildMode((v) => !v);
   }, []);
   const handleOpenInv = useCallback(() => setInvOpen((v) => !v), []);
   const handleOpenHub = useCallback(() => { setHubTab('sectors'); setHubOpen(true); }, []);

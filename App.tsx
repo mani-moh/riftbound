@@ -85,6 +85,7 @@ import { Game } from './Game';
 import { clearHeldInput, createInitialInputSnapshot, type InputSnapshot } from './input';
 import { CONTROLS_REFERENCE } from './keybinds';
 import { useUiStore, type HubTab } from './stores/useUiStore';
+import { createGameStore } from './stores/useGameStore';
 import { addSkillXp, loadSaveData, persistSaveData } from './storage';
 import {
   computeArmorStats,
@@ -299,7 +300,9 @@ export default function App() {
   const prevLevelRef = useRef(startLevel);
   const runWonRef = useRef(false);
 
-  const [gameState, setGameState] = useState<GameState>({ status: 'START', score: startScore, level: startLevel });
+  const [gameStore] = useState(() => createGameStore({ status: 'START', score: startScore, level: startLevel }));
+  const gameState = gameStore((state) => state.gameState);
+  const setGameState = gameStore((state) => state.setGameState);
   const gameStateRef = useRef(gameState);
   gameStateRef.current = gameState;
   const [gameKey, setGameKey] = useState(0);

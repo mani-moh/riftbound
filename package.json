@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "test:sanity": "node scripts/test-sanity.mjs",
-    "test:ui": "node scripts/test-ui-store.mjs",
+    "test:ui": "node scripts/test-ui-store.mjs && node scripts/test-game-store.mjs",
     "qa": "npm run test:sanity && npm run test:ui && node scripts/visual-qa.mjs",
     "build:portable": "tsc --noEmit && vite build --mode portable",
     "qa:portable": "node scripts/visual-qa.mjs --portable",

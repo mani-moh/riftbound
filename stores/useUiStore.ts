@@ -46,6 +46,7 @@ export interface UiStore {
   setCodexOpen: (open: StateUpdate<boolean>) => void;
   setBlueprintModalOpen: (open: StateUpdate<boolean>) => void;
   setGarageOpen: (open: StateUpdate<boolean>) => void;
+  closeAllOverlays: () => void;
 }
 
 export const createUiStore = () => create<UiStore>()((set) => ({
@@ -85,6 +86,23 @@ export const createUiStore = () => create<UiStore>()((set) => ({
   setCodexOpen: (next) => set((state) => ({ codexOpen: resolveState(next, state.codexOpen) })),
   setBlueprintModalOpen: (next) => set((state) => ({ blueprintModalOpen: resolveState(next, state.blueprintModalOpen) })),
   setGarageOpen: (next) => set((state) => ({ garageOpen: resolveState(next, state.garageOpen) })),
+  closeAllOverlays: () => set({
+    isGameMenuOpen: false,
+    isHowToPlayOpen: false,
+    hubOpen: false,
+    invOpen: false,
+    mapOpen: false,
+    diagnosticsOpen: false,
+    furnaceOpen: false,
+    anvilOpen: false,
+    brewingOpen: false,
+    enchantOpen: false,
+    loomOpen: false,
+    electronicsOpen: false,
+    codexOpen: false,
+    blueprintModalOpen: false,
+    garageOpen: false,
+  }),
 }));
 
 export const useUiStore = createUiStore();

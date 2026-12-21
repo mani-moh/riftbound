@@ -341,6 +341,7 @@ export default function App() {
     setBlueprintModalOpen,
     garageOpen,
     setGarageOpen,
+    closeAllOverlays,
   } = useUiStore();
   const [hackingVaultId, setHackingVaultId] = useState<string | null>(null);
   const [hackSeq, setHackSeq] = useState<number[]>([1, 3, 2, 0]);
@@ -658,7 +659,7 @@ export default function App() {
       levelStartScoreRef.current = score; prevLevelRef.current = level; runWonRef.current = false;
       const bId = biomeOverride ?? BIOMES[(Math.max(1, level) - 1) % BIOMES.length].id;
       setSelectedBiomeId(bId); setIsCitadel(hubMode); setBuildMode(false); setBuildSubTool('place');
-      setIsGameMenuOpen(false); setIsHowToPlayOpen(false); setHubOpen(false); setInvOpen(false); setMapOpen(false); setHackingVaultId(null); setFishingSpotId(null); setCookingSpotId(null); setCraftingGridMode(null); setFurnaceOpen(false); setAnvilOpen(false); setBrewingOpen(false); setEnchantOpen(false); setLoomOpen(false); setElectronicsOpen(false); setCodexOpen(false); setBlueprintModalOpen(false); setGarageOpen(false); setActiveBlueprint(null);
+      closeAllOverlays(); setHackingVaultId(null); setFishingSpotId(null); setCookingSpotId(null); setCraftingGridMode(null); setActiveBlueprint(null);
       garageSyncRef.current = null;
       activeSeatIdRef.current = null;
       droneDeployQueueRef.current = null;
@@ -673,7 +674,7 @@ export default function App() {
       setGameKey((prev) => prev + 1);
       if (sdk) sdk.startGame();
     },
-    [sdk],
+    [sdk, closeAllOverlays],
   );
 
   const initGame = useCallback(() => {

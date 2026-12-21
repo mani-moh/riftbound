@@ -72,6 +72,24 @@ try {
   assert.equal(opened.blueprintModalOpen, true);
   assert.equal(opened.garageOpen, true);
 
+  opened.closeAllOverlays();
+  const closed = store.getState();
+  assert.equal(closed.isGameMenuOpen, false);
+  assert.equal(closed.isHowToPlayOpen, false);
+  assert.equal(closed.hubOpen, false);
+  assert.equal(closed.invOpen, false);
+  assert.equal(closed.mapOpen, false);
+  assert.equal(closed.diagnosticsOpen, false);
+  assert.equal(closed.furnaceOpen, false);
+  assert.equal(closed.anvilOpen, false);
+  assert.equal(closed.brewingOpen, false);
+  assert.equal(closed.enchantOpen, false);
+  assert.equal(closed.loomOpen, false);
+  assert.equal(closed.electronicsOpen, false);
+  assert.equal(closed.codexOpen, false);
+  assert.equal(closed.blueprintModalOpen, false);
+  assert.equal(closed.garageOpen, false);
+
   opened.setGarageOpen(false);
   assert.equal(store.getState().garageOpen, false);
   opened.setGarageOpen((current) => !current);

@@ -2454,7 +2454,7 @@ export default function App() {
                 <Info size={15} /> CONTROLS
               </button>
             </div>
-            <div className="[@media(max-height:450px)]:hidden w-full flex justify-between text-[10px] text-slate-300/90 pt-1.5 border-t border-slate-700/60">
+            <div data-testid="menu-footer" className="[@media(max-height:450px)]:hidden w-full flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs sm:text-sm text-slate-200/90 pt-1.5 border-t border-slate-700/60">
               <span>Boss: {activeBiome.bossName}</span>
               <span>Extracts: {saveData.totalExtractions} · Best: {saveData.bestExtractValue}</span>
             </div>

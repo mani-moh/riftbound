@@ -57,6 +57,10 @@ try {
   async function journey() {
     await page.goto(target,{waitUntil:'load'});
     await button('HOME CITADEL').waitFor();
+    const menuFooter = page.getByText(/Boss:.*Mecha-Colossus/);
+    const footerFontSize = await menuFooter.evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
+    assert.ok(footerFontSize >= 12, `Main menu footer text is too small: ${footerFontSize}px`);
+    report.menuFooterFontSize = footerFontSize;
     const previousBiome = page.getByRole('button', { name: 'Previous biome', exact: true });
     const nextBiome = page.getByRole('button', { name: 'Next biome', exact: true });
     await previousBiome.waitFor();
@@ -262,13 +266,31 @@ try {
     const layout = await page.evaluate(() => {
       const visible = [...document.querySelectorAll('button')].filter(el => el.getClientRects().length && getComputedStyle(el).visibility!=='hidden');
       const outside = visible.filter(el => {const r=el.getBoundingClientRect();return r.left < -1 || r.top < -1 || r.right > innerWidth+1 || r.bottom > innerHeight+1;});
+      const footer = document.querySelector('[data-testid="menu-footer"]');
+      const footerBox = footer?.getClientRects().length ? footer.getBoundingClientRect() : null;
+      const footerChildren = footerBox ? [...footer.children].map((child) => {
+        const r = child.getBoundingClientRect();
+        return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+      }) : [];
       return {width:innerWidth,height:innerHeight,documentWidth:document.documentElement.scrollWidth,
-        buttonCount:visible.length,outside:outside.map(el=>({label:el.innerText,box:[el.getBoundingClientRect().x,el.getBoundingClientRect().y,el.getBoundingClientRect().width,el.getBoundingClientRect().height]}))};
+        buttonCount:visible.length,outside:outside.map(el=>({label:el.innerText,box:[el.getBoundingClientRect().x,el.getBoundingClientRect().y,el.getBoundingClientRect().width,el.getBoundingClientRect().height]})),
+        footerVisible: Boolean(footerBox),footerChildrenInside: footerBox ? footerChildren.every((r) => r.left >= footerBox.left - 1 && r.right <= footerBox.right + 1 && r.top >= footerBox.top - 1 && r.bottom <= footerBox.bottom + 1) : null};
     });
     assert.equal(layout.documentWidth,size.width,`horizontal overflow at ${size.width}x${size.height}`);
     assert.ok(layout.buttonCount>=4,`main menu controls missing at ${size.width}x${size.height}`);
     assert.deepEqual(layout.outside,[],`clipped buttons at ${size.width}x${size.height}`);
-    report.responsive.push({width:size.width,height:size.height,buttonCount:layout.buttonCount});
+    if (size.height > 450) {
+      assert.equal(layout.footerVisible, true, `menu footer missing at ${size.width}x${size.height}`);
+      assert.equal(layout.footerChildrenInside, true, `menu footer text clips at ${size.width}x${size.height}`);
+      const footerFontSize = await page.getByTestId('menu-footer').evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
+      assert.ok(footerFontSize >= 12, `Main menu footer text is too small at ${size.width}x${size.height}: ${footerFontSize}px`);
+      report.menuFooterFontSizeByViewport ??= {};
+      report.menuFooterFontSizeByViewport[`${size.width}x${size.height}`] = footerFontSize;
+    } else {
+      assert.equal(layout.footerVisible, false, `short landscape menu footer should stay hidden at ${size.width}x${size.height}`);
+      assert.equal(layout.footerChildrenInside, null, `hidden landscape footer must not report child bounds at ${size.width}x${size.height}`);
+    }
+    report.responsive.push({width:size.width,height:size.height,buttonCount:layout.buttonCount,footerVisible:layout.footerVisible,footerChildrenInside:layout.footerChildrenInside});
     await capture(`responsive-${size.width}x${size.height}`,size);
   }
   assert.equal(report.captures.length,9);

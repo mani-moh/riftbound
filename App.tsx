@@ -323,6 +323,24 @@ export default function App() {
     setMapOpen,
     diagnosticsOpen,
     setDiagnosticsOpen,
+    furnaceOpen,
+    setFurnaceOpen,
+    anvilOpen,
+    setAnvilOpen,
+    brewingOpen,
+    setBrewingOpen,
+    enchantOpen,
+    setEnchantOpen,
+    loomOpen,
+    setLoomOpen,
+    electronicsOpen,
+    setElectronicsOpen,
+    codexOpen,
+    setCodexOpen,
+    blueprintModalOpen,
+    setBlueprintModalOpen,
+    garageOpen,
+    setGarageOpen,
   } = useUiStore();
   const [hackingVaultId, setHackingVaultId] = useState<string | null>(null);
   const [hackSeq, setHackSeq] = useState<number[]>([1, 3, 2, 0]);
@@ -330,15 +348,6 @@ export default function App() {
   const [fishingSpotId, setFishingSpotId] = useState<string | null>(null);
   const [cookingSpotId, setCookingSpotId] = useState<string | null>(null);
   const [craftingGridMode, setCraftingGridMode] = useState<null | 'field' | 'workbench'>(null);
-  const [furnaceOpen, setFurnaceOpen] = useState(false);
-  const [anvilOpen, setAnvilOpen] = useState(false);
-  const [brewingOpen, setBrewingOpen] = useState(false);
-  const [enchantOpen, setEnchantOpen] = useState(false);
-  const [loomOpen, setLoomOpen] = useState(false);
-  const [electronicsOpen, setElectronicsOpen] = useState(false);
-  const [codexOpen, setCodexOpen] = useState(false);
-  const [blueprintModalOpen, setBlueprintModalOpen] = useState(false);
-  const [garageOpen, setGarageOpen] = useState(false);
   const [garageBuildsSnap, setGarageBuildsSnap] = useState<PlacedBuild[]>([]);
   const [garageSyncVer, setGarageSyncVer] = useState(0);
   const [activeBlueprint, setActiveBlueprint] = useState<CustomBlueprint | null>(null);

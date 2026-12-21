@@ -16,6 +16,15 @@ try {
   assert.equal(initial.invSort, 'rarity');
   assert.equal(initial.mapOpen, false);
   assert.equal(initial.diagnosticsOpen, false);
+  assert.equal(initial.furnaceOpen, false);
+  assert.equal(initial.anvilOpen, false);
+  assert.equal(initial.brewingOpen, false);
+  assert.equal(initial.enchantOpen, false);
+  assert.equal(initial.loomOpen, false);
+  assert.equal(initial.electronicsOpen, false);
+  assert.equal(initial.codexOpen, false);
+  assert.equal(initial.blueprintModalOpen, false);
+  assert.equal(initial.garageOpen, false);
 
   initial.setMapOpen((current) => !current);
   initial.setMapOpen((current) => !current);
@@ -33,6 +42,15 @@ try {
   initial.setDiagnosticsOpen((current) => !current);
   initial.setIsGameMenuOpen(true);
   initial.setIsHowToPlayOpen(true);
+  initial.setFurnaceOpen(true);
+  initial.setAnvilOpen(true);
+  initial.setBrewingOpen(true);
+  initial.setEnchantOpen(true);
+  initial.setLoomOpen(true);
+  initial.setElectronicsOpen(true);
+  initial.setCodexOpen(true);
+  initial.setBlueprintModalOpen(true);
+  initial.setGarageOpen(true);
 
   const opened = store.getState();
   assert.equal(opened.hubTab, 'crafting');
@@ -44,6 +62,22 @@ try {
   assert.equal(opened.diagnosticsOpen, true);
   assert.equal(opened.isGameMenuOpen, true);
   assert.equal(opened.isHowToPlayOpen, true);
+  assert.equal(opened.furnaceOpen, true);
+  assert.equal(opened.anvilOpen, true);
+  assert.equal(opened.brewingOpen, true);
+  assert.equal(opened.enchantOpen, true);
+  assert.equal(opened.loomOpen, true);
+  assert.equal(opened.electronicsOpen, true);
+  assert.equal(opened.codexOpen, true);
+  assert.equal(opened.blueprintModalOpen, true);
+  assert.equal(opened.garageOpen, true);
+
+  opened.setGarageOpen(false);
+  assert.equal(store.getState().garageOpen, false);
+  opened.setGarageOpen((current) => !current);
+  assert.equal(store.getState().garageOpen, true);
+  opened.setGarageOpen(false);
+  assert.equal(store.getState().garageOpen, false);
   console.log('uiStore: PASS');
 } finally {
   await server.close();

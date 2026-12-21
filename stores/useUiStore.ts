@@ -4,10 +4,10 @@ import type { ItemCategory } from '../types/omni';
 
 export type HubTab = 'sectors' | 'crafting' | 'arsenal' | 'abilities' | 'contracts' | 'skills';
 export type InventoryFilter = ItemCategory | 'all';
-type BooleanUpdate = boolean | ((current: boolean) => boolean);
+type StateUpdate<T> = T | ((current: T) => T);
 
-const resolveBoolean = (next: BooleanUpdate, current: boolean) =>
-  typeof next === 'function' ? next(current) : next;
+const resolveState = <T,>(next: StateUpdate<T>, current: T): T =>
+  typeof next === 'function' ? (next as (current: T) => T)(current) : next;
 
 export interface UiStore {
   isGameMenuOpen: boolean;
@@ -19,15 +19,33 @@ export interface UiStore {
   invSort: InventorySortMode;
   mapOpen: boolean;
   diagnosticsOpen: boolean;
-  setIsGameMenuOpen: (open: BooleanUpdate) => void;
-  setIsHowToPlayOpen: (open: BooleanUpdate) => void;
-  setHubOpen: (open: BooleanUpdate) => void;
+  furnaceOpen: boolean;
+  anvilOpen: boolean;
+  brewingOpen: boolean;
+  enchantOpen: boolean;
+  loomOpen: boolean;
+  electronicsOpen: boolean;
+  codexOpen: boolean;
+  blueprintModalOpen: boolean;
+  garageOpen: boolean;
+  setIsGameMenuOpen: (open: StateUpdate<boolean>) => void;
+  setIsHowToPlayOpen: (open: StateUpdate<boolean>) => void;
+  setHubOpen: (open: StateUpdate<boolean>) => void;
   setHubTab: (tab: HubTab) => void;
-  setInvOpen: (open: BooleanUpdate) => void;
+  setInvOpen: (open: StateUpdate<boolean>) => void;
   setInvFilter: (filter: InventoryFilter) => void;
   setInvSort: (sort: InventorySortMode) => void;
-  setMapOpen: (open: BooleanUpdate) => void;
-  setDiagnosticsOpen: (open: BooleanUpdate) => void;
+  setMapOpen: (open: StateUpdate<boolean>) => void;
+  setDiagnosticsOpen: (open: StateUpdate<boolean>) => void;
+  setFurnaceOpen: (open: StateUpdate<boolean>) => void;
+  setAnvilOpen: (open: StateUpdate<boolean>) => void;
+  setBrewingOpen: (open: StateUpdate<boolean>) => void;
+  setEnchantOpen: (open: StateUpdate<boolean>) => void;
+  setLoomOpen: (open: StateUpdate<boolean>) => void;
+  setElectronicsOpen: (open: StateUpdate<boolean>) => void;
+  setCodexOpen: (open: StateUpdate<boolean>) => void;
+  setBlueprintModalOpen: (open: StateUpdate<boolean>) => void;
+  setGarageOpen: (open: StateUpdate<boolean>) => void;
 }
 
 export const createUiStore = () => create<UiStore>()((set) => ({
@@ -40,15 +58,33 @@ export const createUiStore = () => create<UiStore>()((set) => ({
   invSort: 'rarity',
   mapOpen: false,
   diagnosticsOpen: false,
-  setIsGameMenuOpen: (next) => set((state) => ({ isGameMenuOpen: resolveBoolean(next, state.isGameMenuOpen) })),
-  setIsHowToPlayOpen: (next) => set((state) => ({ isHowToPlayOpen: resolveBoolean(next, state.isHowToPlayOpen) })),
-  setHubOpen: (next) => set((state) => ({ hubOpen: resolveBoolean(next, state.hubOpen) })),
+  furnaceOpen: false,
+  anvilOpen: false,
+  brewingOpen: false,
+  enchantOpen: false,
+  loomOpen: false,
+  electronicsOpen: false,
+  codexOpen: false,
+  blueprintModalOpen: false,
+  garageOpen: false,
+  setIsGameMenuOpen: (next) => set((state) => ({ isGameMenuOpen: resolveState(next, state.isGameMenuOpen) })),
+  setIsHowToPlayOpen: (next) => set((state) => ({ isHowToPlayOpen: resolveState(next, state.isHowToPlayOpen) })),
+  setHubOpen: (next) => set((state) => ({ hubOpen: resolveState(next, state.hubOpen) })),
   setHubTab: (hubTab) => set({ hubTab }),
-  setInvOpen: (next) => set((state) => ({ invOpen: resolveBoolean(next, state.invOpen) })),
+  setInvOpen: (next) => set((state) => ({ invOpen: resolveState(next, state.invOpen) })),
   setInvFilter: (invFilter) => set({ invFilter }),
   setInvSort: (invSort) => set({ invSort }),
-  setMapOpen: (next) => set((state) => ({ mapOpen: resolveBoolean(next, state.mapOpen) })),
-  setDiagnosticsOpen: (next) => set((state) => ({ diagnosticsOpen: resolveBoolean(next, state.diagnosticsOpen) })),
+  setMapOpen: (next) => set((state) => ({ mapOpen: resolveState(next, state.mapOpen) })),
+  setDiagnosticsOpen: (next) => set((state) => ({ diagnosticsOpen: resolveState(next, state.diagnosticsOpen) })),
+  setFurnaceOpen: (next) => set((state) => ({ furnaceOpen: resolveState(next, state.furnaceOpen) })),
+  setAnvilOpen: (next) => set((state) => ({ anvilOpen: resolveState(next, state.anvilOpen) })),
+  setBrewingOpen: (next) => set((state) => ({ brewingOpen: resolveState(next, state.brewingOpen) })),
+  setEnchantOpen: (next) => set((state) => ({ enchantOpen: resolveState(next, state.enchantOpen) })),
+  setLoomOpen: (next) => set((state) => ({ loomOpen: resolveState(next, state.loomOpen) })),
+  setElectronicsOpen: (next) => set((state) => ({ electronicsOpen: resolveState(next, state.electronicsOpen) })),
+  setCodexOpen: (next) => set((state) => ({ codexOpen: resolveState(next, state.codexOpen) })),
+  setBlueprintModalOpen: (next) => set((state) => ({ blueprintModalOpen: resolveState(next, state.blueprintModalOpen) })),
+  setGarageOpen: (next) => set((state) => ({ garageOpen: resolveState(next, state.garageOpen) })),
 }));
 
 export const useUiStore = createUiStore();

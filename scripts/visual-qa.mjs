@@ -103,6 +103,85 @@ try {
     await button('3×3 Workbench').click();
     const bench = page.getByText('WORKBENCH · 3×3 GRID',{exact:true});
     await bench.waitFor();
+    const workbenchTouchControls = [
+      page.getByRole('button', { name: 'Close', exact: true }),
+      ...['All', 'Meds', 'Mats', 'Tac', 'Comp', 'Util'].map((name) => button(name)),
+      button('Clear Grid'),
+      button('CRAFT ×1'),
+      button(/^MAX ×/),
+    ];
+    report.workbenchTouchTargets = [];
+    for (const control of workbenchTouchControls) {
+      const box = await control.boundingBox();
+      assert.ok(box, 'Workbench control has no layout box');
+      const target = { width: box.width, height: box.height };
+      assert.ok(target.width >= 44 && target.height >= 44, `Workbench touch target too small: ${target.width}x${target.height}`);
+      report.workbenchTouchTargets.push(target);
+    }
+    const recipeActions = page.getByTestId('recipe-action');
+    const recipeActionCount = await recipeActions.count();
+    assert.ok(recipeActionCount > 0, 'Workbench has no recipe actions');
+    for (let i = 0; i < recipeActionCount; i += 1) {
+      const box = await recipeActions.nth(i).boundingBox();
+      assert.ok(box, 'Workbench recipe action has no layout box');
+      const target = { width: box.width, height: box.height };
+      assert.ok(target.width >= 44 && target.height >= 44, `Workbench recipe action too small: ${target.width}x${target.height}`);
+      report.workbenchTouchTargets.push(target);
+    }
+    const searchRecipes = page.getByPlaceholder('Search recipes...');
+    const searchBox = await searchRecipes.boundingBox();
+    assert.ok(searchBox, 'Workbench recipe search has no layout box');
+    assert.ok(searchBox.width >= 44 && searchBox.height >= 44, `Workbench search target too small: ${searchBox.width}x${searchBox.height}`);
+    const materialControls = page.getByTestId('material-brush');
+    const materialCount = await materialControls.count();
+    assert.ok(materialCount > 0, 'Workbench has no material brush controls');
+    for (let i = 0; i < materialCount; i += 1) {
+      const box = await materialControls.nth(i).boundingBox();
+      assert.ok(box, 'Workbench material brush has no layout box');
+      assert.ok(box.width >= 44 && box.height >= 44, `Workbench material target too small: ${box.width}x${box.height}`);
+    }
+    const recipeList = page.locator('[aria-label="Recipe list"]');
+    const recipeListState = await recipeList.evaluate((el) => {
+      const list = el.getBoundingClientRect();
+      return {
+        clientHeight: el.clientHeight,
+        scrollHeight: el.scrollHeight,
+        partialCards: [...el.children].filter((child) => {
+          const card = child.getBoundingClientRect();
+          return card.top < list.bottom - 1 && card.bottom > list.bottom + 1;
+        }).map((child) => {
+          const card = child.getBoundingClientRect();
+          return { top: Math.round(card.top - list.top), bottom: Math.round(card.bottom - list.top), height: Math.round(card.height) };
+        }),
+      };
+    });
+    assert.ok(recipeListState.scrollHeight > recipeListState.clientHeight, 'Workbench recipe list is not scrollable');
+    assert.equal(recipeListState.partialCards.length, 0, `Workbench recipe list clips a recipe card at the viewport edge: ${JSON.stringify(recipeListState)}`);
+    report.workbenchRecipeList = recipeListState;
+    const listBox = await recipeList.boundingBox();
+    assert.ok(listBox, 'Workbench recipe list has no layout box');
+    await page.mouse.move(listBox.x + listBox.width / 2, listBox.y + listBox.height / 2);
+    await page.mouse.wheel(0, 1600);
+    await page.waitForFunction(() => {
+      const el = document.querySelector('[aria-label="Recipe list"]');
+      return el && el.scrollTop > 0;
+    });
+    const scrolledRecipeList = await recipeList.evaluate((el) => {
+      const lastCard = el.lastElementChild?.getBoundingClientRect();
+      const list = el.getBoundingClientRect();
+      return {
+        scrollTop: el.scrollTop,
+        maxScroll: el.scrollHeight - el.clientHeight,
+        lastCardTopGap: lastCard ? lastCard.top - list.top : null,
+        lastCardBottomGap: lastCard ? list.bottom - lastCard.bottom : null,
+      };
+    });
+    assert.ok(scrolledRecipeList.scrollTop > 0, 'Workbench recipe list did not respond to wheel scrolling');
+    assert.ok(scrolledRecipeList.scrollTop >= scrolledRecipeList.maxScroll - 1, `Workbench recipe list did not reach its end: ${JSON.stringify(scrolledRecipeList)}`);
+    assert.ok(scrolledRecipeList.lastCardTopGap !== null && scrolledRecipeList.lastCardTopGap >= -1, `Last Workbench recipe is clipped at the top: ${JSON.stringify(scrolledRecipeList)}`);
+    assert.ok(scrolledRecipeList.lastCardBottomGap !== null && scrolledRecipeList.lastCardBottomGap >= -1, `Last Workbench recipe is clipped at the bottom: ${JSON.stringify(scrolledRecipeList)}`);
+    report.workbenchRecipeListAtEnd = scrolledRecipeList;
+    await recipeList.evaluate((el) => { el.scrollTop = 0; });
     await capture('03-workbench');
     await page.keyboard.press('Escape');
     await bench.waitFor({state:'hidden'});

@@ -201,7 +201,7 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
         <button
           type="button"
           onClick={onClose}
-          className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-100 shrink-0">
+          className="min-h-[44px] px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-100 shrink-0">
           Close
         </button>
       </div>
@@ -215,7 +215,7 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search recipes..."
-            className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-400"
+            className="w-full min-h-[44px] px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-400"
           />
           <div className="flex flex-wrap gap-1">
             {CAT_FILTERS.map(([cat, label]) => (
@@ -223,7 +223,7 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
                 key={cat}
                 type="button"
                 onClick={() => setCatFilter(cat)}
-                className={`px-2 py-0.5 rounded-md text-[9px] font-bold border ${
+                className={`min-h-[44px] min-w-[44px] px-2 py-2 rounded-md text-[9px] font-bold border ${
                   catFilter === cat
                     ? 'bg-cyan-400 text-slate-950 border-white'
                     : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-cyan-400/50'
@@ -235,7 +235,7 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
           <div
             aria-label="Recipe list"
             tabIndex={0}
-            className="flex flex-col gap-1.5 max-h-60 md:max-h-[310px] overflow-y-auto overscroll-contain snap-y snap-proximity pr-1 border-b border-slate-700/70 pb-1 scrollbar-thin scrollbar-thumb-cyan-500/50 scrollbar-track-slate-900/60">
+            className="shrink-0 flex flex-col gap-1.5 max-h-[267px] overflow-y-auto overscroll-contain snap-y snap-proximity pr-1 border-b border-slate-700/70 pb-1 scrollbar-thin scrollbar-thumb-cyan-500/50 scrollbar-track-slate-900/60">
             {visibleRecipes.length === 0 ? (
               <div className="text-[10px] text-slate-500 text-center py-4">No matching recipes.</div>
             ) : (
@@ -267,8 +267,9 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
                     </div>
                     <button
                       type="button"
+                      data-testid="recipe-action"
                       onClick={() => handleAutofill(r)}
-                      className={`px-1.5 py-1 rounded-lg text-[8px] font-black shrink-0 border ${
+                      className={`min-h-[44px] min-w-[52px] px-2 py-2 rounded-lg text-[8px] font-black shrink-0 border ${
                         ok
                           ? 'bg-cyan-400/90 hover:bg-cyan-300 text-slate-950 border-white/60'
                           : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-600'
@@ -281,9 +282,9 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
             )}
           </div>
           {visibleRecipes.length > 5 && (
-            <div className="flex items-center justify-between px-1 text-[8px] font-bold uppercase tracking-[0.14em] text-slate-500">
+            <div role="status" aria-live="polite" className="min-h-[36px] flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-cyan-950/35 border border-cyan-500/25 text-[10px] font-black uppercase tracking-[0.12em] text-slate-300">
               <span>Recipe book</span>
-              <span className="text-cyan-400/80">Scroll for more · {visibleRecipes.length}</span>
+              <span className="text-cyan-300">Scroll recipe list · {visibleRecipes.length}</span>
             </div>
           )}
         </div>
@@ -334,7 +335,7 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
                     setGrid(createEmptyGrid(gridSize));
                     setAutofillNote('');
                   }}
-                  className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 shrink-0">
+                  className="min-h-[44px] px-3 py-2 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 shrink-0">
                   Clear Grid
                 </button>
                 <span className="text-slate-500 text-center">Click: place/clear · Right-click: clear</span>
@@ -392,14 +393,14 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
                   type="button"
                   disabled={!match || maxCount < 1}
                   onClick={() => handleCraftClick(1)}
-                  className="min-h-[38px] rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-110 disabled:opacity-35 text-slate-950 font-black text-[10px]">
+                  className="min-h-[44px] rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-110 disabled:opacity-35 text-slate-950 font-black text-[10px]">
                   CRAFT ×1
                 </button>
                 <button
                   type="button"
                   disabled={!match || maxCount < 2}
                   onClick={() => handleCraftClick(bulkQty)}
-                  className="min-h-[38px] rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-35 border border-amber-400/50 text-amber-200 font-black text-[10px]">
+                  className="min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-35 border border-amber-400/50 text-amber-200 font-black text-[10px]">
                   {maxCount >= 5 ? 'CRAFT ×5' : `MAX ×${Math.max(0, bulkQty)}`}
                 </button>
               </div>
@@ -438,8 +439,9 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
                     <button
                       key={m.id}
                       type="button"
+                      data-testid="material-brush"
                       onClick={() => setSelectedBrush(m.id)}
-                      className={`px-2 py-1 rounded-lg border text-[10px] font-bold flex items-center gap-1.5 transition ${
+                      className={`min-h-[44px] px-2 py-2 rounded-lg border text-[10px] font-bold flex items-center gap-1.5 transition ${
                         active
                           ? 'bg-slate-800 border-cyan-300 ring-1 ring-cyan-300/70 text-white'
                           : 'bg-slate-900/90 border-slate-700 text-slate-300 hover:border-slate-500'

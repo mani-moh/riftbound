@@ -57,6 +57,19 @@ try {
   async function journey() {
     await page.goto(target,{waitUntil:'load'});
     await button('HOME CITADEL').waitFor();
+    const previousBiome = page.getByRole('button', { name: 'Previous biome', exact: true });
+    const nextBiome = page.getByRole('button', { name: 'Next biome', exact: true });
+    await previousBiome.waitFor();
+    await nextBiome.waitFor();
+    const biomeNavTargets = await Promise.all([previousBiome, nextBiome].map(async (control) => {
+      const box = await control.boundingBox();
+      assert.ok(box, 'biome navigation control has no layout box');
+      return { width: Math.round(box.width), height: Math.round(box.height) };
+    }));
+    for (const target of biomeNavTargets) {
+      assert.ok(target.width >= 44 && target.height >= 44, `biome navigation target too small: ${target.width}x${target.height}`);
+    }
+    report.biomeNavTargets = biomeNavTargets;
     const canvas = page.locator('.canvas-wrapper canvas').first();
     await canvas.waitFor();
     report.renderer = await canvas.evaluate(c=>{

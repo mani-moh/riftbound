@@ -2404,12 +2404,12 @@ export default function App() {
               RIFTBOUND
             </h1>
             <div className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-slate-950/65 border border-slate-700/70 [@media(max-height:450px)]:hidden">
-              <button type="button" onClick={(e) => blurBtn(e, () => { const idx = BIOMES.findIndex((b) => b.id === selectedBiomeId); setSelectedBiomeId(BIOMES[(idx - 1 + BIOMES.length) % BIOMES.length].id); })} className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-black">&lt;</button>
+              <button type="button" aria-label="Previous biome" onClick={(e) => blurBtn(e, () => { const idx = BIOMES.findIndex((b) => b.id === selectedBiomeId); setSelectedBiomeId(BIOMES[(idx - 1 + BIOMES.length) % BIOMES.length].id); })} className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-black">&lt;</button>
               <div className="text-center">
                 <div className="text-xs font-black tracking-wide" style={{ color: activeBiome.accentColor }}>{activeBiome.name}</div>
                 <div className="text-[10px] text-slate-300">{activeBiome.weather} · {activeBiome.extractionMethod}</div>
               </div>
-              <button type="button" onClick={(e) => blurBtn(e, () => { const idx = BIOMES.findIndex((b) => b.id === selectedBiomeId); setSelectedBiomeId(BIOMES[(idx + 1) % BIOMES.length].id); })} className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-black">&gt;</button>
+              <button type="button" aria-label="Next biome" onClick={(e) => blurBtn(e, () => { const idx = BIOMES.findIndex((b) => b.id === selectedBiomeId); setSelectedBiomeId(BIOMES[(idx + 1) % BIOMES.length].id); })} className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-black">&gt;</button>
             </div>
             <div className="w-full grid grid-cols-1 [@media(max-height:450px)]:grid-cols-2 gap-2">
               <button ref={startBtnRef} type="button" data-testid="start-button" onClick={(e) => blurBtn(e, initGame)}

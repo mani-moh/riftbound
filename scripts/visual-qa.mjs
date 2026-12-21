@@ -107,7 +107,7 @@ try {
       page.getByRole('button', { name: 'Close', exact: true }),
       ...['All', 'Meds', 'Mats', 'Tac', 'Comp', 'Util'].map((name) => button(name)),
       button('Clear Grid'),
-      button('CRAFT ×1'),
+      button(/^CRAFT/),
       button(/^MAX ×/),
     ];
     report.workbenchTouchTargets = [];
@@ -128,6 +128,43 @@ try {
       assert.ok(target.width >= 44 && target.height >= 44, `Workbench recipe action too small: ${target.width}x${target.height}`);
       report.workbenchTouchTargets.push(target);
     }
+    const categoryFilters = page.locator('[aria-label="Recipe category filters"]');
+    const filterBoxes = await categoryFilters.getByRole('button').evaluateAll((buttons) => buttons.map((button) => {
+      const rect = button.getBoundingClientRect();
+      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+    }));
+    assert.equal(filterBoxes.length, 6, 'Workbench must show six recipe category filters');
+    assert.equal(new Set(filterBoxes.map((box) => Math.round(box.y))).size, 2, 'Workbench category filters should form exactly two rows');
+    assert.ok(filterBoxes.every((box) => box.width >= 44 && box.height >= 44), 'Workbench category filter is below the touch target minimum');
+    const noMatch = page.getByText('NO MATCH', { exact: true });
+    const noMatchSize = await noMatch.evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
+    assert.ok(noMatchSize >= 14, `Workbench empty-result heading is too small: ${noMatchSize}px`);
+    const noMatchHint = page.getByText('Arrange materials or tap FILL in the Recipe Book', { exact: true });
+    const noMatchHintSize = await noMatchHint.evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
+    assert.ok(noMatchHintSize >= 12, `Workbench empty-result help text is too small: ${noMatchHintSize}px`);
+    const disabledCraft = page.getByRole('button', { name: 'CRAFT', exact: true });
+    const disabledBulk = page.getByRole('button', { name: 'MAX ×0', exact: true });
+    assert.equal(await disabledCraft.isDisabled(), true, 'Workbench CRAFT button should be disabled without a recipe match');
+    assert.equal(await disabledBulk.isDisabled(), true, 'Workbench MAX button should be disabled without a recipe match');
+    for (const control of [disabledCraft, disabledBulk]) {
+      const opacity = await control.evaluate((el) => Number.parseFloat(getComputedStyle(el).opacity));
+      assert.ok(opacity >= 0.75 && opacity <= 0.85, `Disabled Workbench craft control should have a clear disabled-state opacity, got ${opacity}`);
+    }
+    const recipeTitles = await page.getByTestId('recipe-title').evaluateAll((titles) => titles.map((title) => ({
+      text: title.textContent?.trim(),
+      title: title.getAttribute('title'),
+      clientWidth: title.clientWidth,
+      scrollWidth: title.scrollWidth,
+      clientHeight: title.clientHeight,
+      scrollHeight: title.scrollHeight,
+    })));
+    assert.ok(recipeTitles.length > 0, 'Workbench recipe titles are missing');
+    for (const recipeTitle of recipeTitles) {
+      assert.equal(recipeTitle.text, recipeTitle.title, `Workbench recipe title tooltip mismatch: ${JSON.stringify(recipeTitle)}`);
+      assert.ok(recipeTitle.scrollWidth <= recipeTitle.clientWidth + 1, `Workbench recipe title is clipped horizontally: ${JSON.stringify(recipeTitle)}`);
+      assert.ok(recipeTitle.scrollHeight <= recipeTitle.clientHeight + 1, `Workbench recipe title is clipped vertically: ${JSON.stringify(recipeTitle)}`);
+    }
+    report.workbenchRecipeTitles = recipeTitles.length;
     const searchRecipes = page.getByPlaceholder('Search recipes...');
     const searchBox = await searchRecipes.boundingBox();
     assert.ok(searchBox, 'Workbench recipe search has no layout box');

@@ -217,7 +217,7 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
             placeholder="Search recipes..."
             className="w-full min-h-[44px] px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-400"
           />
-          <div className="flex flex-wrap gap-1">
+          <div aria-label="Recipe category filters" className="grid grid-cols-3 gap-1">
             {CAT_FILTERS.map(([cat, label]) => (
               <button
                 key={cat}
@@ -253,8 +253,8 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
                     }`}>
                     <MiniPattern recipe={r} />
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-1">
-                        <span className="text-[10px] font-black truncate" style={{ color: RARITY_COLOR[r.rarity] }}>
+                      <div className="flex items-start justify-between gap-1">
+                        <span data-testid="recipe-title" title={r.name} className="min-w-0 whitespace-normal break-words text-[10px] font-black leading-tight" style={{ color: RARITY_COLOR[r.rarity] }}>
                           {r.name}
                         </span>
                         <span className="text-[8px] font-bold px-1 rounded bg-slate-800 text-slate-300 shrink-0">
@@ -380,8 +380,8 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
                   </>
                 ) : (
                   <div className="py-3 flex flex-col items-center gap-1">
-                    <span className="text-xs font-black text-slate-500">NO MATCH</span>
-                    <span className="text-[9px] text-slate-600">
+                    <span className="text-sm font-black text-slate-300">NO MATCH</span>
+                    <span className="text-xs text-slate-400 text-center">
                       Arrange materials or tap FILL in the Recipe Book
                     </span>
                   </div>
@@ -393,14 +393,14 @@ export const CraftingGridModal = React.memo(function CraftingGridModal({
                   type="button"
                   disabled={!match || maxCount < 1}
                   onClick={() => handleCraftClick(1)}
-                  className="min-h-[44px] rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-110 disabled:opacity-35 text-slate-950 font-black text-[10px]">
-                  CRAFT ×1
+                  className="min-h-[44px] rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-110 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-300 disabled:opacity-80 text-slate-950 font-black text-[10px]">
+                  {match ? 'CRAFT ×1' : 'CRAFT'}
                 </button>
                 <button
                   type="button"
                   disabled={!match || maxCount < 2}
                   onClick={() => handleCraftClick(bulkQty)}
-                  className="min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-35 border border-amber-400/50 text-amber-200 font-black text-[10px]">
+                  className="min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 disabled:bg-slate-900 disabled:text-slate-300 disabled:border-slate-700 disabled:opacity-80 border border-amber-400/50 text-amber-200 font-black text-[10px]">
                   {maxCount >= 5 ? 'CRAFT ×5' : `MAX ×${Math.max(0, bulkQty)}`}
                 </button>
               </div>

@@ -84,6 +84,7 @@ import { getItemMeta } from './data/registry';
 import { Game } from './Game';
 import { clearHeldInput, createInitialInputSnapshot, type InputSnapshot } from './input';
 import { CONTROLS_REFERENCE } from './keybinds';
+import { useUiStore, type HubTab } from './stores/useUiStore';
 import { addSkillXp, loadSaveData, persistSaveData } from './storage';
 import {
   computeArmorStats,
@@ -217,8 +218,6 @@ interface CustomWindow extends Window {
   canHandleBackKey?: boolean;
 }
 
-type HubTab = 'sectors' | 'crafting' | 'arsenal' | 'abilities' | 'contracts' | 'skills';
-
 const INITIAL_HUD: HudSnapshot = {
   hp: 160, maxHp: 160, shield: 110, maxShield: 110, stamina: 100, oxygen: 100,
   ammo: 36, maxAmmo: 36, reloading: false, reloadProgress: 0,
@@ -305,14 +304,26 @@ export default function App() {
   gameStateRef.current = gameState;
   const [gameKey, setGameKey] = useState(0);
 
-  const [isGameMenuOpen, setIsGameMenuOpen] = useState(false);
-  const [isHowToPlayOpen, setIsHowToPlayOpen] = useState(false);
-  const [hubOpen, setHubOpen] = useState(false);
-  const [hubTab, setHubTab] = useState<HubTab>('sectors');
-  const [invOpen, setInvOpen] = useState(false);
-  const [invFilter, setInvFilter] = useState<ItemCategory | 'all'>('all');
-  const [invSort, setInvSort] = useState<InventorySortMode>('rarity');
-  const [mapOpen, setMapOpen] = useState(false);
+  const {
+    isGameMenuOpen,
+    setIsGameMenuOpen,
+    isHowToPlayOpen,
+    setIsHowToPlayOpen,
+    hubOpen,
+    setHubOpen,
+    hubTab,
+    setHubTab,
+    invOpen,
+    setInvOpen,
+    invFilter,
+    setInvFilter,
+    invSort,
+    setInvSort,
+    mapOpen,
+    setMapOpen,
+    diagnosticsOpen,
+    setDiagnosticsOpen,
+  } = useUiStore();
   const [hackingVaultId, setHackingVaultId] = useState<string | null>(null);
   const [hackSeq, setHackSeq] = useState<number[]>([1, 3, 2, 0]);
   const [hackProgress, setHackProgress] = useState(0);
@@ -331,7 +342,6 @@ export default function App() {
   const [garageBuildsSnap, setGarageBuildsSnap] = useState<PlacedBuild[]>([]);
   const [garageSyncVer, setGarageSyncVer] = useState(0);
   const [activeBlueprint, setActiveBlueprint] = useState<CustomBlueprint | null>(null);
-  const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
   const diagnosticsOpenRef = useRef(false);
   diagnosticsOpenRef.current = diagnosticsOpen;
   const diagnosticsRef = useRef<DiagnosticsSnapshot>(createEmptyDiagnosticsSnapshot('max_fps'));

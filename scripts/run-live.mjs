@@ -1,0 +1,13 @@
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createLiveServer} from '../server/live-server.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const deployRoot=process.env.RIFTBOUND_DEPLOY_ROOT||path.join(root,'.live-deploy');
+const dataDir=process.env.RIFTBOUND_DATA_DIR||path.join(root,'.live-data');
+const pairingToken=process.env.RIFTBOUND_PAIRING_TOKEN;
+const port=Number(process.env.RIFTBOUND_PORT||8787);
+if(!pairingToken)throw new Error('RIFTBOUND_PAIRING_TOKEN is required');
+const server=await createLiveServer({releaseRoot:deployRoot,dataDir,pairingToken,secureCookies:process.env.RIFTBOUND_SECURE_COOKIES!=='false',publicOrigin:process.env.RIFTBOUND_PUBLIC_ORIGIN||null});
+server.listen(port,'127.0.0.1',()=>console.log(`RIFTBOUND_LIVE listening http://127.0.0.1:${port}`));
+const shutdown=()=>server.close(()=>process.exit(0));
+process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);

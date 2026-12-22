@@ -85,6 +85,7 @@ import { Game } from './Game';
 import { clearHeldInput, createInitialInputSnapshot, type InputSnapshot } from './input';
 import { CONTROLS_REFERENCE } from './keybinds';
 import { useUiStore, type HubTab } from './stores/useUiStore';
+import { LiveServices } from './components/LiveServices';
 import { createGameStore } from './stores/useGameStore';
 import { addSkillXp, loadSaveData, persistSaveData } from './storage';
 import {
@@ -2360,7 +2361,9 @@ export default function App() {
   }, [saveData, invSort, invFilter]);
 
   return (
-    <div className="fixed inset-0 overflow-hidden touch-none flex flex-col bg-[#08101a] text-slate-100 select-none" style={{ fontFamily: THEME.fontFamily }}>
+    <>
+      <LiveServices visible={gameState.status === 'START'} />
+      <div className="fixed inset-0 overflow-hidden touch-none flex flex-col bg-[#08101a] text-slate-100 select-none" style={{ fontFamily: THEME.fontFamily }}>
       <BackgroundMusic url={musicUrl} isPlaying={isMusicPlaying} isMuted={musicMuted} volume={adaptiveMusicVol} />
 
       {/* Full-viewport 3D Engine */}
@@ -3517,6 +3520,7 @@ export default function App() {
         diagnosticsRef={diagnosticsRef}
         onClose={() => setDiagnosticsOpen(false)}
       />
-    </div>
+      </div>
+    </>
   );
 }

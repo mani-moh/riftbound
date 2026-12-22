@@ -317,6 +317,23 @@ export function readSaveEnvelope(defaultFactory: () => PersistentSaveData): Save
   return envelope;
 }
 
+export function writeSaveEnvelopeKeepingBackup(envelope: SaveEnvelope): boolean {
+  const serialized = safeStringify(envelope);
+  const ls = getLocalStorage();
+  if (!serialized || !ls) return false;
+  try {
+    ls.setItem(SAVE_KEY, serialized);
+    eventBus.emit('save:written', {
+      schemaVersion: envelope.schemaVersion,
+      byteSize: serialized.length,
+      timestamp: Date.now(),
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Persist a v2 SaveEnvelope safely with quota protection and event emission. */
 export function writeSaveEnvelope(envelope: SaveEnvelope): boolean {
   const serialized = safeStringify(envelope);

@@ -26,6 +26,23 @@ npm run build:portable  # one-file offline HTML in playtest/index.html
 npm run qa:portable      # full browser journey using that standalone file
 ```
 
+## Live hosting (local-first)
+
+The game always runs in the player's browser; the server only stores versioned
+game bundles and private save backups. See `HANDOFF.md` for the full design,
+security model, and next steps.
+
+```bash
+npm run build:live     # production live bundle + generated status data
+npm run deploy:live    # atomically promote dist/ to a versioned release
+RIFTBOUND_PAIRING_TOKEN=<secret> npm run start:live   # server on 127.0.0.1:8787
+```
+
+Server/save regression suites: `npm run test:live-server` (11 tests),
+`test:deploy-live`, `test:cloud-save`, `test:save-restore`, `test:status`.
+The server binds to loopback by default — front it with a TLS reverse proxy
+before any public exposure, and never commit or log the pairing token.
+
 `npm run qa` runs its own isolated Chromium browser on SwiftShader WebGL2 and binds a temporary Vite preview to loopback `127.0.0.1:4173`. It exercises the menu, Citadel, 3×3 crafting modal, build mode, and F9, rejects uncaught browser errors and external network requests, and verifies the exact 22/22 test labels. It also checks menu clipping at laptop (1024×600) and phone portrait/landscape dimensions (390×844 and 844×390). Timestamped reports/screenshots are kept in the ignored `qa-screenshots/` directory.
 
 ## Controls
